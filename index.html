@@ -662,32 +662,6 @@
         }
 
         /* =====================================
-           MUSIC TOGGLE BUTTON
-        ===================================== */
-
-        #musicToggle {
-            display: none;
-            position: fixed;
-            bottom: 20px;
-            right: 20px;
-            z-index: 900;
-            align-items: center;
-            padding: 10px 16px;
-            background: #70283e;
-            color: #fff8ee;
-            border: 1px solid #b9955d;
-            font-family: 'Montserrat', sans-serif;
-            font-size: 11px;
-            letter-spacing: 1px;
-            cursor: pointer;
-            transition: background 0.3s ease;
-        }
-
-        #musicToggle:hover {
-            background: #4e172b;
-        }
-
-        /* =====================================
            FOOTER
         ===================================== */
 
@@ -1405,13 +1379,8 @@
     ===================================== -->
 
     <audio id="backgroundMusic" loop preload="auto">
-        <source src="music/Stephen Sanchez - Until I Found You (Official Video).mp3" type="audio/mpeg">
+        <source src="music/song.mp3" type="audio/mpeg">
     </audio>
-
-    <!-- FIX: this button was missing from the HTML -->
-    <button id="musicToggle" type="button" aria-label="Toggle background music">
-        ♫ Pause Music
-    </button>
 
 
     <!-- =====================================
@@ -1421,7 +1390,6 @@
     <script>
 
         const backgroundMusic = document.getElementById("backgroundMusic");
-        const musicToggle = document.getElementById("musicToggle");
 
         /* =====================================
            SCROLL ANIMATION INITIALIZATION
@@ -1563,20 +1531,9 @@
                 const playPromise = backgroundMusic.play();
 
                 if (playPromise !== undefined) {
-                    playPromise
-                        .then(function () {
-                            if (musicToggle) {
-                                musicToggle.textContent = "♫ Pause Music";
-                                musicToggle.style.display = "inline-flex";
-                            }
-                        })
-                        .catch(function (error) {
-                            console.error("Music playback failed:", error);
-                            if (musicToggle) {
-                                musicToggle.textContent = "♫ Play Music";
-                                musicToggle.style.display = "inline-flex";
-                            }
-                        });
+                    playPromise.catch(function (error) {
+                        console.error("Music playback failed:", error);
+                    });
                 }
             }
 
@@ -1603,33 +1560,6 @@
             }, 350);
 
         }
-
-        // Music play / pause button
-        if (musicToggle && backgroundMusic) {
-
-            musicToggle.addEventListener("click", function () {
-
-                if (backgroundMusic.paused) {
-
-                    backgroundMusic.play()
-                        .then(function () {
-                            musicToggle.textContent = "♫ Pause Music";
-                        })
-                        .catch(function (error) {
-                            console.error("Unable to play music:", error);
-                        });
-
-                } else {
-
-                    backgroundMusic.pause();
-                    musicToggle.textContent = "♫ Play Music";
-
-                }
-
-            });
-
-        }
-
 
         /* =====================================
            COUNTDOWN
