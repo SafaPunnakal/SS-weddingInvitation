@@ -231,6 +231,12 @@
             color: #7b4c28;
         }
 
+        .wax-seal.fade-out {
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.6s ease;
+        }
+
         .envelope.opened .envelope-flap {
             transform: rotateX(180deg);
         }
@@ -984,23 +990,23 @@
                 <div class="envelope-flap"></div>
                 <div class="envelope-border"></div>
 
-                <!-- FIX: added id="waxSeal" -->
-                <button
-                    id="waxSeal"
-                    class="wax-seal"
-                    onclick="openInvitation()"
-                    type="button"
-                    aria-label="Open invitation">
-
-                    <span class="seal-initials">
-                        <span class="monogram-first">S</span>
-                        <span class="monogram-second">S</span>
-                        <span class="monogram-amp">&amp;</span>
-                    </span>
-
-                </button>
-
             </div>
+
+            <!-- FIX: seal moved OUT of the 3D envelope so it can always be clicked -->
+            <button
+                id="waxSeal"
+                class="wax-seal"
+                onclick="openInvitation()"
+                type="button"
+                aria-label="Open invitation">
+
+                <span class="seal-initials">
+                    <span class="monogram-first">S</span>
+                    <span class="monogram-second">S</span>
+                    <span class="monogram-amp">&amp;</span>
+                </span>
+
+            </button>
 
             <div class="opening-text">
                 Tap the seal to open invitation
@@ -1545,6 +1551,7 @@
 
             if (waxSeal) {
                 waxSeal.disabled = true;
+                waxSeal.classList.add("fade-out");
             }
 
             // START MUSIC IMMEDIATELY WHEN THE SEAL IS CLICKED
