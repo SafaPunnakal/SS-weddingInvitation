@@ -1365,12 +1365,20 @@
 
     </div>
 
+      <audio id="backgroundMusic" loop preload="auto">
+    <source src="music/Stephen Sanchez - Until I Found You (Official Video).mp3" type="audio/mpeg">
+</audio>
+
+
 
     <!-- =====================================
          JAVASCRIPT
     ===================================== -->
 
     <script>
+
+      const backgroundMusic = document.getElementById("backgroundMusic");
+const musicToggle = document.getElementById("musicToggle");
 
         /* =====================================
            SCROLL ANIMATION INITIALIZATION
@@ -1534,11 +1542,11 @@
         ===================================== */
 
 
+
 let invitationOpened = false;
 
 function openInvitation() {
 
-    // Prevent multiple clicks
     if (invitationOpened) {
         return;
     }
@@ -1548,32 +1556,70 @@ function openInvitation() {
     const envelope = document.getElementById("envelope");
     const openingScreen = document.getElementById("openingScreen");
     const mainContent = document.getElementById("mainContent");
+    const waxSeal = document.getElementById("waxSeal");
 
-    // Start envelope opening animation
+    waxSeal.disabled = true;
+
+    // START MUSIC IMMEDIATELY WHEN THE SEAL IS CLICKED
+    backgroundMusic.volume = 0.35;
+
+    backgroundMusic.play()
+        .then(function () {
+            musicToggle.textContent = "♫ Pause Music";
+            musicToggle.style.display = "inline-flex";
+        })
+        .catch(function (error) {
+            console.error("Music playback failed:", error);
+
+            musicToggle.textContent = "♫ Play Music";
+            musicToggle.style.display = "inline-flex";
+        });
+
+    // Open envelope
     envelope.classList.add("opened");
 
-    // Begin fading in the invitation behind the envelope
-    requestAnimationFrame(function () {
-
-        mainContent.classList.add("visible");
-
-    });
-
-    // Fade out the opening screen while the invitation is appearing
+    // Fade away the envelope
     setTimeout(function () {
 
         openingScreen.classList.add("hidden");
 
-        // Initialize scroll animations after the invitation appears
         setTimeout(function () {
 
-            initializeScrollAnimations();
+            openingScreen.style.display = "none";
+
+            mainContent.style.display = "block";
+
+            requestAnimationFrame(function () {
+                mainContent.classList.add("visible");
+            });
 
         }, 1200);
 
     }, 350);
 
 }
+
+        musicToggle.addEventListener("click", function () {
+
+    if (backgroundMusic.paused) {
+
+        backgroundMusic.play()
+            .then(function () {
+                musicToggle.textContent = "♫ Pause Music";
+            })
+            .catch(function (error) {
+                console.error("Unable to play music:", error);
+            });
+
+    } else {
+
+        backgroundMusic.pause();
+        musicToggle.textContent = "♫ Play Music";
+
+    }
+
+});
+
 
 
         /* =====================================
